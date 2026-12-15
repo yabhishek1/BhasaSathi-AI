@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#176b61">
+  <title>BhashaSathi | Your Everyday Civic Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--green:#176b61;--dark:#153f39;--cream:#f8f8f1;--muted:#75847d;--white:#fff;--border:#e9eee8;--shadow:0 12px 30px #153f3910}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:"DM Sans",sans-serif;background:var(--cream);color:#253b35;line-height:1.5}
+    button,input,select{font:inherit}button{cursor:pointer}
+    button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #80b8a8;outline-offset:3px}
+    .app{max-width:1180px;margin:auto;padding:0 24px}
+    nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
+    .brand{display:flex;align-items:center;gap:11px}.brand-icon{background:var(--green);color:white;width:43px;height:43px;display:grid;place-items:center;border-radius:14px;font-size:22px}
+    .brand h2{font-family:"Plus Jakarta Sans",sans-serif;font-size:20px;color:var(--dark)}.brand small{display:block;font-size:11px;color:var(--muted)}
+    .nav-right{display:flex;align-items:center;gap:10px}.nav-right select,.location-fields input{background:#fff;border:1px solid var(--border);padding:10px 12px;border-radius:11px;color:#253b35;min-width:120px}
+    .welcome{display:flex;justify-content:space-between;align-items:end;margin:32px 0 22px}.welcome h1{font:800 30px "Plus Jakarta Sans",sans-serif;letter-spacing:-.8px}.welcome p{color:var(--muted);margin-top:5px;font-size:14px}
+    .date{color:var(--muted);font-size:13px}
+    .hero{background:linear-gradient(115deg,#174f46,#237c6c);border-radius:24px;padding:30px 36px;display:grid;grid-template-columns:1.35fr .65fr;align-items:center;color:white;gap:20px}
+    .hero-label{color:#bce4d2;font-size:12px;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px}.hero h2{font:800 29px/1.3 "Plus Jakarta Sans",sans-serif;max-width:460px}.hero p{color:#d3e9df;margin-top:11px;line-height:1.7;font-size:14px;max-width:450px}
+    .voice-area{display:flex;align-items:center;justify-content:center;flex-direction:column}.voice-button{width:104px;height:104px;border-radius:50%;border:8px solid #ffffff2b;background:white;color:var(--green);font-size:37px;box-shadow:0 0 0 12px #ffffff14;transition:.2s}
+    .voice-button:hover{transform:scale(1.05)}.voice-button.active{background:#ffdfb8;animation:pulse 1s infinite}@keyframes pulse{50%{box-shadow:0 0 0 22px #ffffff0a}}
+    .voice-area p{margin-top:16px;color:#e0f1e9;font-size:13px;text-align:center}
+    .location-fields{display:flex;gap:10px;margin-top:17px;flex-wrap:wrap}.location-fields input{background:#ffffffed;min-width:0;width:180px}
+    .section-title{display:flex;justify-content:space-between;align-items:center;margin:30px 0 14px}.section-title h2{font:700 19px "Plus Jakarta Sans",sans-serif}.section-title span{color:var(--green);font-size:12px}
+    .services{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.service{background:white;border:1px solid var(--border);border-radius:17px;padding:19px;text-align:left;transition:.2s;color:inherit}
+    .service:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#a5cfc0}.service-icon{width:45px;height:45px;display:grid;place-items:center;border-radius:14px;font-size:22px;margin-bottom:14px}
+    .service h3{font-size:14px;margin-bottom:6px}.service p{font-size:12px;color:var(--muted);line-height:1.5}.c1{background:#e8f3eb;color:#287b55}.c2{background:#fff1e2;color:#ad7031}.c3{background:#e9f0fa;color:#5278a8}.c4{background:#f4eafa;color:#9766a5}
+    .chat-panel{background:white;border:1px solid var(--border);border-radius:18px;padding:20px;margin-top:18px;box-shadow:var(--shadow)}
+    .chat-header{display:flex;justify-content:space-between;align-items:center;gap:12px}.chat-header h3{color:var(--green);font-size:16px}.subtle{font-size:11px;color:var(--muted)}
+    .messages{display:flex;flex-direction:column;gap:12px;margin:17px 0;max-height:420px;overflow:auto;padding:2px}
+    .message{max-width:88%;padding:12px 14px;border-radius:14px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+    .message.user{align-self:flex-end;background:#e6f2ec;color:#214d40;border-bottom-right-radius:4px}.message.assistant{align-self:flex-start;background:#f4f6f1;color:#40584f;border-bottom-left-radius:4px}
+    .message.error{background:#fff0ed;color:#8a3528}.chat-form{display:flex;gap:9px}.chat-form input{flex:1;min-width:0;border:1px solid var(--border);border-radius:12px;padding:12px 14px;background:#fff}
+    .primary,.secondary{border:0;border-radius:11px;padding:11px 15px;font-size:12px;font-weight:700}.primary{background:var(--green);color:white}.primary:disabled{opacity:.55;cursor:wait}.secondary{background:#edf3ee;color:var(--green)}
+    .chat-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+    .lower{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin:24px 0}.panel{background:white;border:1px solid var(--border);border-radius:18px;padding:22px}.panel h3{font-size:15px;margin-bottom:7px}.panel-description{color:var(--muted);font-size:12px;margin-bottom:15px;line-height:1.6}
+    .application{display:flex;align-items:center;justify-content:space-between;background:#f6f8f3;padding:14px;border-radius:12px;gap:10px}.application small{display:block;color:var(--muted);margin-top:4px;font-size:11px}.tag{color:#287b55;background:#e3f3e9;padding:6px 9px;border-radius:20px;font-size:10px;font-weight:bold;white-space:nowrap}
+    .tip{background:#f3f7ee;border-radius:12px;padding:14px;font-size:12px;line-height:1.7;color:#557065}
+    .notice{margin:0 0 20px}.notice p{font-size:12px;color:#64756d;line-height:1.7}
+    footer{text-align:center;color:var(--muted);font-size:11px;padding:22px 0 36px}
+    .mobile-nav{display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:800px){.services{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr;padding:26px}.voice-area{padding:10px}.hero h2{font-size:25px}}
+    @media(max-width:560px){.app{padding:0 15px}nav{height:68px}.brand h2{font-size:17px}.brand small{font-size:9px}.nav-right select{min-width:105px;padding:9px 7px;font-size:12px}.welcome{margin:25px 0 18px}.welcome h1{font-size:24px}.date{display:none}.hero{padding:22px 19px;border-radius:19px}.hero h2{font-size:23px}.voice-button{width:92px;height:92px}.services{gap:9px}.service{padding:15px}.service h3{font-size:13px}.lower{grid-template-columns:1fr}.chat-form{flex-wrap:wrap}.chat-form input{flex-basis:100%}.chat-form button{flex:1}.location-fields input{flex:1;width:100%}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--border);padding:9px 6px;justify-content:space-around;z-index:10}.mobile-nav button{border:0;background:transparent;color:var(--muted);font-size:10px}.mobile-nav button span{display:block;font-size:19px;margin-bottom:2px}.app{padding-bottom:65px}footer{padding-bottom:85px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <nav aria-label="Main navigation">
+    <div class="brand"><div class="brand-icon" aria-hidden="true">✦</div><div><h2>BhashaSathi</h2><small data-i18n="tagline">Your everyday civic assistant</small></div></div>
+    <div class="nav-right">
+      <label class="sr-only" for="language" data-i18n="languageLabel">Choose language</label>
+      <select id="language" aria-label="Choose language">
+        <option value="en-IN">English</option><option value="hi-IN">हिन्दी</option><option value="bn-IN">বাংলা</option>
+      </select>
+    </div>
+  </nav>
+
+  <section class="welcome">
+    <div><h1 id="greeting">Namaste! 👋</h1><p data-i18n="welcome">Government services, made easier for everyday life.</p></div>
+    <div class="date" id="today"></div>
+  </section>
+
+  <section class="hero">
+    <div>
+      <div class="hero-label" data-i18n="heroLabel">Your voice. Your choice.</div>
+      <h2 data-i18n="heroTitle">What do you need help with today?</h2>
+      <p data-i18n="heroText">No confusing forms. No complicated language. Ask naturally and let BhashaSathi guide you.</p>
+      <div class="location-fields">
+        <input id="state" type="text" maxlength="60" placeholder="State (optional)" aria-label="State">
+        <input id="district" type="text" maxlength="60" placeholder="District (optional)" aria-label="District">
+      </div>
+    </div>
+    <div class="voice-area">
+      <button class="voice-button" id="mic" type="button" aria-label="Start voice input" title="Start voice input">🎙</button>
+      <p id="micText" aria-live="polite">Tap to speak, or type below</p>
+    </div>
+  </section>
+
+  <div class="section-title"><h2 data-i18n="servicesTitle">Explore services</h2><span data-i18n="servicesHint">Choose a topic →</span></div>
+  <section class="services" aria-label="Civic service topics">
+    <button class="service" type="button" data-prompt="Please explain how to apply for an income certificate, including eligibility and steps.">
+      <span class="service-icon c1" aria-hidden="true">📄</span><h3 data-i18n="certTitle">Certificates</h3><p data-i18n="certText">Income, caste, residence and other certificates.</p>
+    </button>
+    <button class="service" type="button" data-prompt="Help me find government schemes that may fit my situation. Ask me what you need to know.">
+      <span class="service-icon c2" aria-hidden="true">🏛️</span><h3 data-i18n="schemeTitle">Government schemes</h3><p data-i18n="schemeText">Understand benefits and eligibility.</p>
+    </button>
+    <button class="service" type="button" data-prompt="Create a document checklist for the public service I need. Ask which service and state first.">
+      <span class="service-icon c3" aria-hidden="true">📋</span><h3 data-i18n="docsTitle">Document checklist</h3><p data-i18n="docsText">Understand which documents may be needed.</p>
+    </button>
+    <button class="service" type="button" data-prompt="I need help understanding a public service. Please ask what I am trying to do.">
+      <span class="service-icon c4" aria-hidden="true">🤝</span><h3 data-i18n="helpTitle">Everyday help</h3><p data-i18n="helpText">Get simple guidance for public services.</p>
+    </button>
+  </section>
+
+  <section class="chat-panel" aria-label="Conversation">
+    <div class="chat-header"><div><h3>💬 <span data-i18n="chatTitle">Talk to BhashaSathi</span></h3><div class="subtle" data-i18n="chatSub">AI-assisted guidance · Verify details with official sources</div></div><button class="secondary" id="clearChat" type="button" data-i18n="clear">Clear chat</button></div>
+    <div class="messages" id="messages" aria-live="polite" aria-relevant="additions"></div>
+    <form class="chat-form" id="chatForm">
+      <label class="sr-only" for="question" data-i18n="questionLabel">Type your question</label>
+      <input id="question" type="text" maxlength="1200" autocomplete="off" placeholder="Type your question here…" required>
+      <button class="primary" id="send" type="submit" data-i18n="send">Send</button>
+    </form>
+    <div class="chat-actions"><button class="secondary" id="repeat" type="button" data-i18n="listenAnswer">🔊 Listen to latest answer</button><span class="subtle" id="status" role="status"></span></div>
+  </section>
+
+  <div class="section-title"><h2 data-i18n="activityTitle">Your activity</h2><span data-i18n="localOnly">Stored on this device</span></div>
+  <section class="lower">
+    <div class="panel"><h3>📌 <span data-i18n="progressTitle">Continue where you left off</span></h3><p class="panel-description" data-i18n="progressDesc">Your latest topic is saved locally in this browser.</p><div class="application"><div><strong id="savedTopic">No saved topic yet</strong><small id="savedProgress">Start a conversation to save your topic.</small></div><span class="tag">LOCAL</span></div></div>
+    <div class="panel"><h3>💡 <span data-i18n="tipTitle">Helpful reminder</span></h3><p class="panel-description" data-i18n="tipDesc">Before starting an application</p><div class="tip" data-i18n="tip">Keep identity, address and income-related documents ready. Exact requirements vary by state and issuing authority.</div></div>
+  </section>
+
+  <section class="panel notice"><h3>🛡️ <span data-i18n="privacyTitle">Your information stays in your control</span></h3><p data-i18n="privacyText">This prototype provides general AI-assisted guidance. It does not submit applications or verify eligibility. Do not share passwords, OTPs, bank details or sensitive identity numbers. Always confirm requirements on the relevant official government portal.</p></section>
+  <footer>BhashaSathi © 2026 · <span data-i18n="footer">Built with care for every citizen. Prototype — no government application is submitted.</span></footer>
+</div>
+
+<div class="mobile-nav" aria-label="Quick navigation">
+  <button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span>⌂</span><span data-i18n="home">Home</span></button>
+  <button type="button" id="mobileSpeak"><span>🎙</span><span data-i18n="speak">Speak</span></button>
+  <button type="button" onclick="document.getElementById('chatForm').scrollIntoView({behavior:'smooth'})"><span>💬</span><span data-i18n="chatNav">Chat</span></button>
+  <button type="button" onclick="document.getElementById('language').focus()"><span>🌐</span><span data-i18n="languageNav">Language</span></button>
+</div>
+
+<script>
+const API_URL = "/api/chat";
+const translations = {
+  "en-IN": {
+    tagline:"Your everyday civic assistant",welcome:"Government services, made easier for everyday life.",heroLabel:"Your voice. Your choice.",
+    heroTitle:"What do you need help with today?",heroText:"No confusing forms. No complicated language. Ask naturally and let BhashaSathi guide you.",
+    languageLabel:"Choose language",servicesTitle:"Explore services",servicesHint:"Choose a topic →",certTitle:"Certificates",certText:"Income, caste, residence and other certificates.",
+    schemeTitle:"Government schemes",schemeText:"Understand benefits and eligibility.",docsTitle:"Document checklist",docsText:"Understand which documents may be needed.",
+    helpTitle:"Everyday help",helpText:"Get simple guidance for public services.",chatTitle:"Talk to BhashaSathi",chatSub:"AI-assisted guidance · Verify details with official sources",
+    clear:"Clear chat",questionLabel:"Type your question",send:"Send",listenAnswer:"🔊 Listen to latest answer",activityTitle:"Your activity",localOnly:"Stored on this device",
+    progressTitle:"Continue where you left off",progressDesc:"Your latest topic is saved locally in this browser.",tipTitle:"Helpful reminder",tipDesc:"Before starting an application",
+    tip:"Keep identity, address and income-related documents ready. Exact requirements vary by state and issuing authority.",
+    privacyTitle:"Your information stays in your control",privacyText:"This prototype provides general AI-assisted guidance. It does not submit applications or verify eligibility. Do not share passwords, OTPs, bank details or sensitive identity numbers. Always confirm requirements on the relevant official government portal.",
+    footer:"Built with care for every citizen. Prototype — no government application is submitted.",home:"Home",speak:"Speak",chatNav:"Chat",languageNav:"Language",
+    greeting:"Namaste! 👋",micReady:"Tap to speak, or type below",micListening:"Listening… speak now",micUnsupported:"Voice input is unavailable in this browser. Please type your question.",
+    placeholder:"Type your question here…",you:"You",assistant:"BhashaSathi",thinking:"Preparing your answer…",networkError:"I could not connect to the assistant. Check that the Python backend is running, then try again.",
+    empty:"Ask me about certificates, public schemes, documents or application steps.",savedNone:"No saved topic yet",savedStart:"Start a conversation to save your topic.",savedLabel:"Last question saved locally",
+    micPermission:"Microphone access was blocked. Allow microphone access or type your question.",noSpeech:"I couldn't hear anything. Please try again.",
+    backendUnavailable:"The AI service is not configured yet. Add your Gemini API key to the backend .env file."
+  },
+  "hi-IN": {
+    tagline:"आपका दैनिक नागरिक सहायक",welcome:"सरकारी सेवाओं को रोज़मर्रा के जीवन के लिए आसान बनाएं।",heroLabel:"आपकी आवाज़। आपकी पसंद।",
+    heroTitle:"आज आपको किस काम में मदद चाहिए?",heroText:"जटिल फ़ॉर्म और कठिन भाषा नहीं। सहज भाषा में पूछें और भाषासाथी से मार्गदर्शन पाएं।",
+    languageLabel:"भाषा चुनें",servicesTitle:"सेवाएँ देखें",servicesHint:"विषय चुनें →",certTitle:"प्रमाण पत्र",certText:"आय, जाति, निवास और अन्य प्रमाण पत्र।",
+    schemeTitle:"सरकारी योजनाएँ",schemeText:"लाभ और पात्रता समझें।",docsTitle:"दस्तावेज़ सूची",docsText:"जानें कि कौन से दस्तावेज़ लग सकते हैं।",
+    helpTitle:"सामान्य सहायता",helpText:"सार्वजनिक सेवाओं के लिए सरल मार्गदर्शन।",chatTitle:"भाषासाथी से बात करें",chatSub:"AI सहायता · आधिकारिक स्रोतों से जानकारी सत्यापित करें",
+    clear:"चैट साफ़ करें",questionLabel:"अपना सवाल लिखें",send:"भेजें",listenAnswer:"🔊 नवीनतम उत्तर सुनें",activityTitle:"आपकी गतिविधि",localOnly:"इस डिवाइस पर सुरक्षित",
+    progressTitle:"जहाँ छोड़ा था, वहीं से शुरू करें",progressDesc:"आपका नवीनतम विषय इस ब्राउज़र में स्थानीय रूप से सहेजा जाता है।",tipTitle:"ज़रूरी सलाह",tipDesc:"आवेदन शुरू करने से पहले",
+    tip:"पहचान, पता और आय से जुड़े दस्तावेज़ तैयार रखें। सही आवश्यकताएँ राज्य और संबंधित कार्यालय के अनुसार अलग हो सकती हैं।",
+    privacyTitle:"आपकी जानकारी आपके नियंत्रण में",privacyText:"यह प्रोटोटाइप सामान्य AI-सहायता प्राप्त मार्गदर्शन देता है। यह आवेदन जमा नहीं करता और पात्रता सत्यापित नहीं करता। पासवर्ड, OTP, बैंक विवरण या संवेदनशील पहचान संख्या साझा न करें। आधिकारिक सरकारी पोर्टल पर जानकारी की पुष्टि करें।",
+    footer:"हर नागरिक के लिए बनाया गया। प्रोटोटाइप — कोई सरकारी आवेदन जमा नहीं होता।",home:"होम",speak:"बोलें",chatNav:"चैट",languageNav:"भाषा",
+    greeting:"नमस्ते! 👋",micReady:"बोलने के लिए टैप करें या नीचे लिखें",micListening:"सुन रहा है… बोलिए",micUnsupported:"इस ब्राउज़र में आवाज़ की सुविधा उपलब्ध नहीं है। कृपया अपना सवाल लिखें।",
+    placeholder:"अपना सवाल यहाँ लिखें…",you:"आप",assistant:"भाषासाथी",thinking:"उत्तर तैयार हो रहा है…",networkError:"सहायक से संपर्क नहीं हो पाया। Python backend चालू है या नहीं जाँचें।",
+    empty:"प्रमाण पत्र, सरकारी योजनाओं, दस्तावेज़ों या आवेदन प्रक्रिया के बारे में पूछें।",savedNone:"अभी कोई विषय सहेजा नहीं गया",savedStart:"विषय सहेजने के लिए बातचीत शुरू करें।",savedLabel:"आखिरी सवाल स्थानीय रूप से सहेजा गया",
+    micPermission:"माइक्रोफ़ोन की अनुमति नहीं मिली। अनुमति दें या अपना सवाल लिखें।",noSpeech:"आपकी आवाज़ सुनाई नहीं दी। फिर कोशिश करें।",
+    backendUnavailable:"AI सेवा अभी कॉन्फ़िगर नहीं है। Backend की .env फ़ाइल में Gemini API key जोड़ें।"
+  },
+  "bn-IN": {
+    tagline:"আপনার দৈনন্দিন নাগরিক সহায়ক",welcome:"সরকারি পরিষেবাকে দৈনন্দিন জীবনের জন্য সহজ করুন।",heroLabel:"আপনার কণ্ঠ। আপনার পছন্দ।",
+    heroTitle:"আজ কী বিষয়ে সাহায্য দরকার?",heroText:"জটিল ফর্ম নয়, কঠিন ভাষাও নয়। স্বাভাবিকভাবে জিজ্ঞাসা করুন, ভাষাসাথী আপনাকে পথ দেখাবে।",
+    languageLabel:"ভাষা নির্বাচন করুন",servicesTitle:"পরিষেবাগুলি দেখুন",servicesHint:"একটি বিষয় বেছে নিন →",certTitle:"সার্টিফিকেট",certText:"আয়, জাতি, বাসস্থান এবং অন্যান্য সার্টিফিকেট।",
+    schemeTitle:"সরকারি প্রকল্প",schemeText:"সুবিধা ও যোগ্যতা বুঝুন।",docsTitle:"নথির তালিকা",docsText:"কোন নথিগুলি লাগতে পারে জানুন।",
+    helpTitle:"দৈনন্দিন সহায়তা",helpText:"সরকারি পরিষেবার সহজ নির্দেশিকা।",chatTitle:"ভাষাসাথীর সঙ্গে কথা বলুন",chatSub:"AI সহায়তা · সরকারি সূত্রে তথ্য যাচাই করুন",
+    clear:"চ্যাট মুছুন",questionLabel:"আপনার প্রশ্ন লিখুন",send:"পাঠান",listenAnswer:"🔊 সর্বশেষ উত্তর শুনুন",activityTitle:"আপনার কার্যকলাপ",localOnly:"এই ডিভাইসে সংরক্ষিত",
+    progressTitle:"আগের জায়গা থেকে চালিয়ে যান",progressDesc:"সর্বশেষ বিষয়টি এই ব্রাউজারে স্থানীয়ভাবে সংরক্ষিত হয়।",tipTitle:"সহায়ক পরামর্শ",tipDesc:"আবেদন শুরু করার আগে",
+    tip:"পরিচয়, ঠিকানা ও আয়ের প্রমাণপত্র প্রস্তুত রাখুন। সঠিক প্রয়োজনীয়তা রাজ্য ও সংশ্লিষ্ট কর্তৃপক্ষ অনুযায়ী আলাদা হতে পারে।",
+    privacyTitle:"আপনার তথ্য আপনার নিয়ন্ত্রণে",privacyText:"এই প্রোটোটাইপ সাধারণ AI-সহায়তাপ্রাপ্ত নির্দেশনা দেয়। এটি আবেদন জমা দেয় না বা যোগ্যতা যাচাই করে না। পাসওয়ার্ড, OTP, ব্যাংকের তথ্য বা সংবেদনশীল পরিচয় নম্বর শেয়ার করবেন না। সরকারি পোর্টালে তথ্য যাচাই করুন।",
+    footer:"প্রত্যেক নাগরিকের জন্য যত্নসহকারে তৈরি। প্রোটোটাইপ — কোনো সরকারি আবেদন জমা হয় না।",home:"হোম",speak:"বলুন",chatNav:"চ্যাট",languageNav:"ভাষা",
+    greeting:"নমস্কার! 👋",micReady:"বলতে ট্যাপ করুন অথবা নিচে লিখুন",micListening:"শোনা হচ্ছে… বলুন",micUnsupported:"এই ব্রাউজারে ভয়েস ইনপুট নেই। অনুগ্রহ করে প্রশ্ন লিখুন।",
+    placeholder:"এখানে আপনার প্রশ্ন লিখুন…",you:"আপনি",assistant:"ভাষাসাথী",thinking:"উত্তর তৈরি হচ্ছে…",networkError:"সহায়কের সঙ্গে সংযোগ করা যায়নি। Python backend চালু আছে কি না দেখুন।",
+    empty:"সার্টিফিকেট, সরকারি প্রকল্প, নথি বা আবেদনের ধাপ সম্পর্কে জিজ্ঞাসা করুন।",savedNone:"এখনও কোনো বিষয় সংরক্ষিত হয়নি",savedStart:"বিষয় সংরক্ষণ করতে কথোপকথন শুরু করুন।",savedLabel:"শেষ প্রশ্নটি স্থানীয়ভাবে সংরক্ষিত",
+    micPermission:"মাইক্রোফোনের অনুমতি নেই। অনুমতি দিন অথবা প্রশ্ন লিখুন।",noSpeech:"আপনার কথা শোনা যায়নি। আবার চেষ্টা করুন।",
+    backendUnavailable:"AI পরিষেবা এখনও সেট আপ করা হয়নি। Backend-এর .env ফাইলে Gemini API key যোগ করুন।"
+  }
+};
+
+let language = "en-IN";
+let lastAssistantMessage = "";
+let recognition = null;
+let isListening = false;
+let conversation = [];
+
+const $ = id => document.getElementById(id);
+const t = key => translations[language][key] || translations["en-IN"][key] || key;
+
+function applyLanguage() {
+  language = $("language").value;
+  document.documentElement.lang = language.slice(0,2);
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.dataset.i18n;
+    if (translations[language][key]) el.textContent = translations[language][key];
+  });
+  $("greeting").textContent = t("greeting");
+  $("question").placeholder = t("placeholder");
+  $("micText").textContent = t("micReady");
+  if (recognition) recognition.lang = language;
+  if (conversation.length === 0) {
+    $("messages").replaceChildren();
+    addMessage("assistant", t("empty"));
+  }
+}
+$("language").addEventListener("change", applyLanguage);
+
+function addMessage(role, text, isError=false) {
+  const item = document.createElement("div");
+  item.className = `message ${role === "user" ? "user" : "assistant"}${isError ? " error" : ""}`;
+  item.textContent = text;
+  $("messages").appendChild(item);
+  $("messages").scrollTop = $("messages").scrollHeight;
+  return item;
+}
+
+function saveProgress(question) {
+  const safeQuestion = question.slice(0,100);
+  try {
+    localStorage.setItem("bhasasathiLastQuestion", safeQuestion);
+    $("savedTopic").textContent = safeQuestion;
+    $("savedProgress").textContent = t("savedLabel");
+  } catch (_) {
+    $("savedTopic").textContent = safeQuestion;
+    $("savedProgress").textContent = "Local storage unavailable";
+  }
+}
+
+async function sendQuestion(question) {
+  const clean = question.trim();
+  if (!clean) return;
+  if (clean.length > 1200) return;
+  addMessage("user", clean);
+  conversation.push({role:"user", content:clean});
+  saveProgress(clean);
+  $("question").value = "";
+  $("send").disabled = true;
+  $("status").textContent = t("thinking");
+  const pending = addMessage("assistant", t("thinking"));
+
+  const payload = {
+    message: clean,
+    language,
+    state: $("state").value.trim(),
+    district: $("district").value.trim(),
+    history: conversation.slice(-10)
+  };
+
+  try {
+    const response = await fetch(API_URL, {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(payload)
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      const detail = data.detail || (response.status === 503 ? t("backendUnavailable") : t("networkError"));
+      throw new Error(detail);
+    }
+    const answer = (data.answer || "").trim() || t("networkError");
+    pending.textContent = answer;
+    lastAssistantMessage = answer;
+    conversation.push({role:"assistant", content:answer});
+    $("status").textContent = "";
+    if (data.notice) {
+      const note = document.createElement("small");
+      note.className = "subtle";
+      note.textContent = data.notice;
+      pending.appendChild(document.createElement("br"));
+      pending.appendChild(note);
+    }
+  } catch (error) {
+    pending.classList.add("error");
+    pending.textContent = error.message || t("networkError");
+    $("status").textContent = "";
+  } finally {
+    $("send").disabled = false;
+    $("question").focus();
+    $("messages").scrollTop = $("messages").scrollHeight;
+  }
+}
+
+$("chatForm").addEventListener("submit", event => {
+  event.preventDefault();
+  sendQuestion($("question").value);
+});
+document.querySelectorAll("[data-prompt]").forEach(button => {
+  button.addEventListener("click", () => sendQuestion(button.dataset.prompt));
+});
+$("clearChat").addEventListener("click", () => {
+  conversation = [];
+  lastAssistantMessage = "";
+  $("messages").replaceChildren();
+  addMessage("assistant", t("empty"));
+  $("status").textContent = "";
+  window.speechSynthesis?.cancel();
+});
+$("repeat").addEventListener("click", () => {
+  if (!lastAssistantMessage || !("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(lastAssistantMessage);
+  utterance.lang = language;
+  utterance.rate = 0.92;
+  window.speechSynthesis.speak(utterance);
+});
+
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (SpeechRecognition) {
+  recognition = new SpeechRecognition();
+  recognition.continuous = false;
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+  recognition.onstart = () => {
+    isListening = true;
+    $("mic").classList.add("active");
+    $("micText").textContent = t("micListening");
+  };
+  recognition.onresult = event => {
+    const spoken = event.results?.[0]?.[0]?.transcript || "";
+    if (spoken.trim()) sendQuestion(spoken);
+  };
+  recognition.onerror = event => {
+    const key = event.error === "not-allowed" || event.error === "service-not-allowed" ? "micPermission" : "noSpeech";
+    $("micText").textContent = t(key);
+  };
+  recognition.onend = () => {
+    isListening = false;
+    $("mic").classList.remove("active");
+    $("micText").textContent = t("micReady");
+  };
+}
+function startListening() {
+  if (!recognition) { $("micText").textContent = t("micUnsupported"); return; }
+  if (isListening) { recognition.stop(); return; }
+  recognition.lang = language;
+  try { recognition.start(); } catch (_) { $("micText").textContent = t("noSpeech"); }
+}
+$("mic").addEventListener("click", startListening);
+$("mobileSpeak").addEventListener("click", startListening);
+
+$("today").textContent = new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"});
+try {
+  const saved = localStorage.getItem("bhasasathiLastQuestion");
+  if (saved) {
+    $("savedTopic").textContent = saved;
+    $("savedProgress").textContent = t("savedLabel");
+  } else {
+    $("savedTopic").textContent = t("savedNone");
+    $("savedProgress").textContent = t("savedStart");
+  }
+} catch (_) {}
+applyLanguage();
+</script>
+</body>
+</html>
